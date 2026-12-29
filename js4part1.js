@@ -1,33 +1,39 @@
-var sum_1a = 0;
-var product_1a = 1;
 
-for ( var number = 5; number <= 21; number += 4 )
-{ 
-  sum_1a += number;
-  product_1a *= number;      
-}
+$(function () {
 
-$('#result1').text(product_1a);
-$('#result2').text(sum_1a);
+    // Part 1A - For Loop
 
-var sum_1b = 0;
-var product_1b = 1;
-var number = 3;
+    let sum_1a = 0;
+    let product_1a = 1;
 
-while(number <= 21) {
-  sum_1b += number;
-  product_1b *= number; 
-    
-  number += 3;    
-}
+    for (let number = 5; number <= 21; number += 4) {
+        sum_1a += number;
+        product_1a *= number;
+    }
 
-$( function() {
-    $( "#draggable" ).draggable();
-  } );
-$('#result3').text(product_1b);
-$('#result4').text(sum_1b);
+    document.getElementById("result1").textContent = product_1a;
+    document.getElementById("result2").textContent = sum_1a;
 
-document.getElementById("result1").textContent = part1a_product(5, 21, 4);
-document.getElementById("result2").textContent = part1a_sum(5, 21, 4);
-document.getElementById("result3").textContent = part1b_product(3, 21, 3);
-document.getElementById("result4").textContent = part1b_sum(3, 21, 3);
+
+    // Part 1B - While Loop
+
+    let sum_1b = 0;
+    let product_1b = 1;
+    let number = 3;
+
+    while (number <= 21) {
+        sum_1b += number;
+        product_1b *= number;
+
+        number += 3;
+    }
+
+    document.getElementById("result3").textContent = product_1b;
+    document.getElementById("result4").textContent = sum_1b;
+
+
+    // Draggable Result
+
+    $("#draggable").draggable();
+
+});
