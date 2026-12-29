@@ -1,87 +1,186 @@
-html{
-    background-color: #CCFFFF;
-    width: 100%;
-    overflow-y: scroll;
-  }
+
+/* Global Styles */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: lightsalmon;
-  }
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8fafc;
+    color: #334155;
+    line-height: 1.6;
+}
 
-a {
-    font-weight:bold;
-    text-decoration: none;
+/* Header */
+
+header {
+    background-color: #0f172a;
     color: white;
-    font-family: "candara", Helvetica, Arial;
-  }
-h1, h2 {
-    text-align:center;
-    font-family: "candara", Helvetica, Arial;
-    color: black;
-    margin-top: 3%;
-    letter-spacing:5px;
-  }
-.nav {
-    overflow: hidden;
-    background-color: #333;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 0;
+}
+
+header p {
+    color: #cbd5e1;
+    margin-bottom: 0;
+}
+
+/* Navigation */
+
+nav {
     display: flex;
     justify-content: center;
-   }
-
-li {
-    list-style: none;
-    float: left;
+    flex-wrap: wrap;
+    gap: 30px;
+    background-color: #1e293b;
+    padding: 15px;
 }
 
-.nav li a {
-    padding: 14px 16px;
-    display: inline-block;
-    font-family: "Roboto", sans-serif;
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 15px;
-}
-
-.nav li a:hover {
-    background-color: #ffffff;
-    color: #006bb3;
-}
-  #table {
-    width: 80%;
-    border-collapse: collapse;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 3%;
-  }
-  
-  td {
-    text-decoration: none;
-    color: black;
-    font-family: "candara", Helvetica, Arial;
-    padding: 1%; 
-  } 
-  .parts {
-    list-style-type: none;
-    padding: 2px;
-    overflow: hidden;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-}
-
-.parts li a {
-    padding: 10px;
-    display: inline-block;
-    font-family: "Roboto", sans-serif;
+nav a {
     color: white;
     text-decoration: none;
-    font-size: 12px;
+    font-weight: bold;
 }
 
-#content{
+nav a:hover {
+    color: #5eead4;
+}
+
+/* Main Content */
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.intro h2 {
+    color: #0f172a;
+}
+
+/* Calculation Cards */
+
+.calculations {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.result-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #0d9488;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.result-card h3 {
+    color: #0f172a;
+    margin-top: 0;
+}
+
+/* Calculation Results */
+
+.result-box {
+    background-color: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 15px;
     text-align: center;
 }
-  footer {
-    display: flex;
-    margin-bottom: 3%;
-    justify-content: center;
-  }
+
+.result-box h4 {
+    margin: 0 0 8px;
+    color: #334155;
+}
+
+.result {
+    color: #0f766e;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* Draggable Result */
+
+#draggable {
+    cursor: move;
+    position: relative;
+    z-index: 2;
+}
+
+.hint {
+    color: #64748b;
+    font-size: 12px;
+    margin: 8px 0 0;
+}
+
+/* Back Button */
+
+.back-link {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.back-link a {
+    display: inline-block;
+    background-color: #0f766e;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.back-link a:hover {
+    background-color: #115e59;
+}
+
+a:focus-visible {
+    outline: 3px solid #14b8a6;
+    outline-offset: 4px;
+}
+
+/* Footer */
+
+footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .calculations {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+}
